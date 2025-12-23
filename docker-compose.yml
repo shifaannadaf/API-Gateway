@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend       # path to your backend project
+    container_name: backend
+    ports:
+      - "8081:8081"
+    networks:
+      - gateway-network
+
+  gateway:
+    build:
+      context: ./gateway       # path to your gateway project
+    container_name: gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - BACKEND_URL=http://backend:8081   # backend URL inside Docker network
+    depends_on:
+      - backend
+    networks:
+      - gateway-network
+
+networks:
+  gateway-network:
+    driver: bridge
